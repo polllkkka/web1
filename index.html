@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Интернет-магазин канцелярии</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="titles">
+        <h1>Магазин канцелярии</h1>
+        <p class="tagline">Всё для учёбы и офиса — быстро и удобно</p>
+      </div>
+      <div class="header-actions">
+        <button id="cart-button" class="cart-button" aria-label="Открыть корзину" title="Корзина">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 3h2l1.5 9h11l1.5-7H6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="20" r="1" fill="currentColor"/>
+            <circle cx="18" cy="20" r="1" fill="currentColor"/>
+          </svg>
+          <span id="cart-count-badge" class="cart-count-badge" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="products" aria-label="Каталог канцелярии">
+
+      <article class="product-card">
+        <img src="pen.jpg" alt="Шариковая ручка">
+        <h3>Ручка шариковая</h3>
+        <p class="price">40 ₽</p>
+        <button class="add-cart" data-id="pen01" data-price="40">Добавить в корзину</button>
+      </article>
+
+      <article class="product-card">
+        <img src="pencil.png" alt="Карандаш HB">
+        <h3>Карандаш HB</h3>
+        <p class="price">15 ₽</p>
+        <button class="add-cart" data-id="pencil01" data-price="15">Добавить в корзину</button>
+      </article>
+
+      <article class="product-card">
+        <img src="ruler.png" alt="Линейка 30 см">
+        <h3>Линейка 30 см</h3>
+        <p class="price">50 ₽</p>
+        <button class="add-cart" data-id="ruler01" data-price="50">Добавить в корзину</button>
+      </article>
+
+      <article class="product-card">
+        <img src="notebook.jpg" alt="Тетрадь A4, 48 л.">
+        <h3>Тетрадь A4</h3>
+        <p class="price">80 ₽</p>
+        <button class="add-cart" data-id="notebook01" data-price="80">Добавить в корзину</button>
+      </article>
+
+      <article class="product-card">
+        <img src="pad.jpg" alt="Блокнот А5">
+        <h3>Блокнот А5</h3>
+        <p class="price">120 ₽</p>
+        <button class="add-cart" data-id="pad01" data-price="120">Добавить в корзину</button>
+      </article>
+
+      <article class="product-card">
+        <img src="marker.png" alt="Маркер перманентный">
+        <h3>Маркер</h3>
+        <p class="price">60 ₽</p>
+        <button class="add-cart" data-id="marker01" data-price="60">Добавить в корзину</button>
+      </article>
+
+      <article class="product-card">
+        <img src="clips.jpg" alt="Скрепки 100 шт.">
+        <h3>Скрепки</h3>
+        <p class="price">35 ₽</p>
+        <button class="add-cart" data-id="clips01" data-price="35">Добавить в корзину</button>
+      </article>
+
+      <article class="product-card">
+        <img src="glue.jpg" alt="Клей-карандаш">
+        <h3>Клей-карандаш</h3>
+        <p class="price">70 ₽</p>
+        <button class="add-cart" data-id="glue01" data-price="70">Добавить в корзину</button>
+      </article>
+
+      <article class="product-card">
+        <img src="eraser.jpg" alt="Ластик">
+        <h3>Ластик</h3>
+        <p class="price">20 ₽</p>
+        <button class="add-cart" data-id="eraser01" data-price="20">Добавить в корзину</button>
+      </article>
+
+    </section>
+  </main>
+
+  <div id="cart-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="modal-panel" role="document">
+      <header class="modal-header">
+        <h2 id="cart-title">Корзина</h2>
+        <button class="modal-close" id="close-cart" aria-label="Закрыть корзину">×</button>
+      </header>
+      <div class="modal-body">
+        <ul id="cart-items" class="cart-items" aria-live="polite"></ul>
+        <div class="cart-total">Итого: <span id="cart-total">0</span> ₽</div>
+      </div>
+      <footer class="modal-footer">
+        <button class="modal-close footer-close" id="close-cart-footer" aria-label="Закрыть корзину">Закрыть</button>
+        <button id="checkout" class="primary">Оформить заказ</button>
+      </footer>
+    </div>
+    <div class="modal-backdrop" data-close="true"></div>
+  </div>
+
+  <div id="order-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <div class="modal-panel order-panel" role="document">
+      <header class="modal-header">
+        <h2 id="order-title">Оформление заказа</h2>
+        <button class="modal-close" id="close-order" aria-label="Закрыть окно оформления">×</button>
+      </header>
+      <div class="modal-body">
+        <form id="checkout-form">
+          <label>Имя: <input name="firstName" type="text" required></label>
+          <label>Фамилия: <input name="lastName" type="text" required></label>
+          <label>Адрес доставки: <input name="address" type="text" required></label>
+          <label>Телефон: <input name="phone" type="tel" required></label>
+          <div class="error-msg" id="phone-error"></div>
+          <div class="form-actions">
+            <button type="submit" class="primary">Создать заказ</button>
+            <button type="button" id="cancel-order" class="muted">Отмена</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="modal-backdrop" data-close="true"></div>
+  </div>
+
+  <div id="center-modal" class="center-modal hidden" role="dialog" aria-modal="true" aria-labelledby="center-title">
+    <div class="center-panel">
+      <button class="modal-close" id="close-center" aria-label="Закрыть сообщение">×</button>
+      <div class="center-content">
+        <h3 id="center-title">Заказ оформлен</h3>
+        <p>Мы вам позвоним</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
